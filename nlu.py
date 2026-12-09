@@ -192,6 +192,7 @@ CIRCUIT_ALIASES = {  # alias -> circuitRef
 }
 
 MODERN_ERA = 2010  # tie-break rule for surnames shared by several drivers (see resolve_driver)
+CIRCUIT_INTENTS = {"driver_circuit_record", "circuit_info"}  # intents whose template needs a circuit
 
 YEAR = r"(19[5-9]\d|20\d\d)"
 FOLLOWUP_RE = re.compile(
@@ -592,11 +593,17 @@ class EmbeddingClassifier:
 
     def predict(self, message, ents):
         ranked = self.scores(message)
-        (top, s1), (second, s2) = ranked[0], ranked[1]
         # Out-of-scope is never decided by similarity alone: it also needs "no F1 entity"
         # or an explicit out-of-scope keyword. Otherwise fall through to the next intent.
-        if top == "out_of_scope" and ents and not OOS_RE.search(message):
-            (top, s1), (second, s2) = ranked[1], ranked[2]
+        if ranked[0][0] == "out_of_scope" and ents and not OOS_RE.search(message):
+            ranked = ranked[1:]
+        # Near-tie broken by the entities: an intent that needs a circuit cannot win a near-tie when the
+        # message names no circuit or race ("How many podiums did Hamilton get?" -> driver_performance).
+        (top, s1), (second, s2) = ranked[0], ranked[1]
+        if ((s1 - s2) < self.margin and top in CIRCUIT_INTENTS and second not in CIRCUIT_INTENTS
+                and not ({"circuit_id", "race_name"} & set(ents or {}))):
+            ranked = ranked[1:]
+        (top, s1), (second, s2) = ranked[0], ranked[1]
         if s1 < self.min_score or (s1 - s2) < self.margin:
             return None
         return top

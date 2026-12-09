@@ -95,6 +95,10 @@ preprocessing.
 - The table is built by the Milestone 1 notebook in `m1/m1_feature_pipeline.ipynb` (feature engineering and leakage
   rules: Part 3, Sections 9-16; the leakage test is Section 10 and the modeling table Section 14). The export cell
   `m1_export_cell.py` is run after the notebook's last cell.
+- Raw data: the notebook was run on Kaggle with the dataset `rohanrao/formula-1-world-championship-1950-2020` attached
+  (it reads the CSVs from `/kaggle/input/...`). To reproduce it, run it on Kaggle with that dataset attached, or
+  download the CSVs from that Kaggle page and point the notebook's data path (`DATA_DIR`, first code cell) to them
+  locally. The notebook writes `modeling_table.csv` to its output folder.
 - Standings-based features are **not** added to the graph; they are computed from the CSVs, as the milestone requires.
 - Preprocessing is identical to M1: missing-value flags (`no_quali_time`, `first_circuit_visit`,
   `no_team_standings`), then the training medians, then the training StandardScaler. Nothing is re-learned.
@@ -126,8 +130,11 @@ preprocessing.
 **Refused (out of scope):** anything that is not about Formula 1; F1 questions the graph cannot answer (salaries,
 contracts, private life, tyre compounds, telemetry, weather, engines); questions about the future (seasons after
 2024, except podium predictions); and questions whose template returns no rows, which get *"The knowledge graph has
-no data for that question."* without asking the LLM. Missing or ambiguous entities (e.g. "Schumacher") produce a
-clarifying question instead of a guess.
+no data for that question."* without asking the LLM. Missing or ambiguous entities (e.g. "Schumacher", "Hill",
+"Villeneuve") produce a clarifying question instead of a guess. One documented exception (report Section 4.3): when
+no year is given and exactly one of the drivers with that surname raced from 2010 on, that driver is used and the
+answer shows the assumption ("Assuming Nico Rosberg (2006-2016)… Did you mean Keke Rosberg (1978-1986)? Type the full
+name to switch."). A season or range that fits several drivers always triggers the question ("Schumacher in 2004").
 
 Scope of the figures: World Championship Grands Prix 1950–2024. Points are Grand Prix points only (sprint points are
 not in the graph). Pit-stop data starts in 2011.
@@ -150,6 +157,12 @@ two raters, is `eval/results/qualitative_sheet_rated.csv`.
 
 Results are written to `eval/results/`. The gold facts of the QA set are the rows returned by the correct template at
 evaluation time, not hand-written numbers.
+
+**Known overlap in the QA set:** QA items 9, 13, 17, 22, 25, 29 and 38 are worded exactly like example phrasings
+of the embedding classifier, so the pipeline's intent accuracy on the QA set is optimistic for those items. Item 29
+("Which drivers changed teams between 2020 and 2021?") is also few-shot Example 3, so for that item the few-shot
+prompt already contains the answer pattern. The intent test sets (`intent_testset.csv`, `intent_holdout.csv`) have
+no overlap with the examples and are the clean measure of the classifiers.
 
 Compared models (Groq free tier): `allam-2-7b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b`, `openai/gpt-oss-120b`.
 

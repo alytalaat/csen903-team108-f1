@@ -20,4 +20,4 @@ In which city is the Hungaroring?,circuit_info,rephrase,rephrase,circuit_info
 Estimate Russell's podium odds at the 2024 Las Vegas Grand Prix,podium_prediction,podium_prediction,podium_prediction,podium_prediction
 Is Piastri likely to podium at the 2024 Italian Grand Prix?,podium_prediction,podium_prediction,podium_prediction,podium_prediction
 How tall is Lewis Hamilton?,out_of_scope,rephrase,rephrase,driver_performance
-Who won the 2023 Tour de France?,out_of_scope,race_result,rephrase,race_result
+Who won the 2023 Tour de France?,out_of_scope,race_result,season_history,race_result
