@@ -148,5 +148,5 @@ evaluation time, not hand-written numbers.
 Compared models (Groq free tier): `allam-2-7b`, `qwen/qwen3.8-27b`, `openai/gpt-oss-20b`, `openai/gpt-oss-120b`.
 
 **Deployed intent classifier:** embedding similarity (all-MiniLM-L6-v2) with entity masking and thresholds calibrated
-leave-one-out on the classifier's own example phrasings. It scored 91% on unseen questions, against 59% for the
+leave-one-out on the classifier's own example phrasings. It scored 86% on unseen questions (84% on the main set), against 59% for the
 keyword rules (see the report).

@@ -278,17 +278,23 @@ class EntityExtractor:
                 m = _find(phrase, text)
         return sorted(hits, key=lambda h: h[0]), text
 
-    def resolve_driver(self, ids, years):
+    def resolve_driver(self, ids, years, strict=False):
         """Several drivers share the surname -> pick or ask.
-        1) keep those who raced in the asked years; 2) if exactly one raced in the
-        modern era (last season >= 2010), take it; 3) otherwise ask the user."""
+        1) a year is given: keep those who raced in it; if a single season or a closed range
+           ("2004", "2014 to 2021") is given and more than one remains, ASK;
+        2) no year, or an open range ("before 2020"): if exactly one raced in the modern era
+           (last season >= 2010), take it;
+        3) otherwise ask the user."""
         cands = [self.drivers[i] for i in ids]
         if years:
             y0, y1 = years
             in_range = [d for d in cands if d["first_year"] and d["first_year"] <= y1 and d["last_year"] >= y0]
             if in_range:
                 cands = in_range
-        if len(cands) > 1:
+            if strict and len(cands) > 1:  # a season / closed range is given and several raced in it -> ask
+                return None, [{"id": d["id"], "name": f"{d['forename']} {d['surname']}",
+                               "years": f"{d['first_year']}-{d['last_year']}"} for d in cands]
+        if len(cands) > 1:  # no year given: the modern-era tie-break below
             modern = [d for d in cands if (d["last_year"] or 0) >= MODERN_ERA]
             if len(modern) == 1:
                 cands = modern
@@ -380,8 +386,9 @@ class EntityExtractor:
         found += hits
         found.sort(key=lambda h: h[0])
         slots = ["driver_id", "driver2_id"]
+        strict = "season" in ents or ("year_from" in ents and "year_to" in ents)
         for (pos, ids), slot in zip(found, slots):
-            did, cands = self.resolve_driver(ids, span)
+            did, cands = self.resolve_driver(ids, span, strict)
             if did:
                 ents[slot] = did
             else:
