@@ -671,26 +671,41 @@ class NLU:
 
         # Answer to a pending "which Schumacher?" question
         pend = session.get("pending")
+        picked = False
         if pend and pend.get("candidates"):
             t = norm(message)
             for c in pend["candidates"]:
                 if _find(norm(c["name"]), t) or _find(norm(c["name"].split()[0]), t):
                     new[pend["slot"]] = c["id"]
                     ambiguous.pop(pend["slot"], None)
+                    picked = True
                     break
 
-        # Pronouns ("he", "his") point to the cached driver
+        # "Names a new intent" = contains an intent keyword/pattern or an out-of-scope keyword.
+        names_intent = any(rx.search(message) for _, rx in RULES) or bool(OOS_RE.search(message))
+        # A pending clarifying question is only continued by an answer to it ("Michael", "2019", "the 2019
+        # season"). A full new question ("What's the weather in Cairo?", "Predict Norris at ...") drops it.
+        new_question = bool(OOS_RE.search(message)) or (names_intent and len(message.split()) > 4)
+        if pend and not picked and new_question:
+            pend = None
+            session["pending"] = None
+
+        # Pronouns ("he", "his") point to the cached driver. The classifier then sees the driver's surname in
+        # place of the pronoun, so "How many points did he score in 2019?" is classified like
+        # "How many points did DRIVER score in YEAR" (driver_performance), not as a season question.
+        clf_message = message
         if PRONOUN_RE.search(message) and "driver_id" not in new and "driver_id" in session["cache"]:
             new["driver_id"] = session["cache"]["driver_id"]
+            surname = self.extractor.drivers[new["driver_id"]]["surname"]
+            clf_message = PRONOUN_RE.sub(surname, message)
 
-        intent = self.classify(message, {**new, **{k: True for k in ambiguous}})
+        intent = self.classify(clf_message, {**new, **{k: True for k in ambiguous}})
         is_followup = bool(FOLLOWUP_RE.search(message)) or bool(pend) or (len(message.split()) <= 4 and bool(new))
 
         # A follow-up that names no new intent keeps the cached intent. "Names a new intent" = contains
         # an intent keyword/pattern (the embedding classifier always returns its nearest intent, so its
         # guess alone is not evidence of a new question). An answer to our clarifying question always
         # continues the pending question.
-        names_intent = any(rx.search(message) for _, rx in RULES) or bool(OOS_RE.search(message))
         if session.get("intent") and session["intent"] != "out_of_scope":
             if pend or (is_followup and not names_intent) or intent is None and is_followup:
                 intent = session["intent"]
