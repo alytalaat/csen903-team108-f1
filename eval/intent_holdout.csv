@@ -1,0 +1,23 @@
+question,intent
+What did Kimi Raikkonen achieve in 2007?,driver_performance
+How many top three finishes did Daniel Ricciardo record in 2016?,driver_performance
+How strong is Hamilton's record at Interlagos?,driver_circuit_record
+How often has Perez finished in the top three at Baku?,driver_circuit_record
+How many points did Williams collect in 2003?,constructor_performance
+What share of their starts did Sauber finish from 2010 to 2015?,constructor_performance
+Between Button and Hamilton at McLaren who was usually in front?,head_to_head
+How did Bottas stack up against Hamilton as teammates?,head_to_head
+Which driver won the 2010 Abu Dhabi Grand Prix?,race_result
+Who completed the podium at the 2020 Italian Grand Prix?,race_result
+In how many qualifying sessions was Leclerc fastest in 2022?,qualifying_grid
+Who climbed the most positions during the 2021 British Grand Prix?,qualifying_grid
+Who had the best pit stop time at the 2022 Dutch Grand Prix?,pit_stops
+What was Norris's typical number of stops per race in 2022?,pit_stops
+Which drivers joined a different team for 2019 compared with 2018?,season_history
+Who had the most points at the end of 2012?,season_history
+How many races has Suzuka staged?,circuit_info
+In which city is the Hungaroring?,circuit_info
+Estimate Russell's podium odds at the 2024 Las Vegas Grand Prix,podium_prediction
+Is Piastri likely to podium at the 2024 Italian Grand Prix?,podium_prediction
+How tall is Lewis Hamilton?,out_of_scope
+Who won the 2023 Tour de France?,out_of_scope

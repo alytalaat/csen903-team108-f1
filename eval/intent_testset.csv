@@ -1,0 +1,51 @@
+question,intent
+What was Fernando Alonso's points total in 2012?,driver_performance
+How many Grands Prix did Button win in 2009?,driver_performance
+Give me Sebastian Vettel's podium count for 2011,driver_performance
+How well did Lando Norris perform in 2024?,driver_performance
+Career wins of Nico Rosberg,driver_performance
+How has Leclerc historically done at Monaco?,driver_circuit_record
+Number of victories for Alonso at the Hungaroring,driver_circuit_record
+Verstappen's podiums at Spa,driver_circuit_record
+What's Bottas's average result at Sochi?,driver_circuit_record
+Did Vettel ever win in Singapore?,driver_circuit_record
+What was Ferrari's points haul in 2020?,constructor_performance
+How dependable were Renault cars from 2016 to 2019?,constructor_performance
+How many races did McLaren win in 2012?,constructor_performance
+Haas retirement count between 2016 and 2020,constructor_performance
+Mercedes podium total in 2014,constructor_performance
+"Who came out on top more often, Hamilton or Rosberg at Mercedes?",head_to_head
+Leclerc versus Sainz when they shared Ferrari,head_to_head
+Webber vs Vettel head to head,head_to_head
+Compare Alonso with Massa as Ferrari team mates,head_to_head
+Who took victory at the 2021 Abu Dhabi Grand Prix?,race_result
+Show me the top 3 of the 2008 Brazilian Grand Prix,race_result
+Who finished third in the 2023 Monaco Grand Prix?,race_result
+Who stood on the 2019 Austrian Grand Prix podium?,race_result
+How many poles did Vettel take in 2011?,qualifying_grid
+Who made up the most places at the 2022 Hungarian Grand Prix?,qualifying_grid
+How often did Russell get into Q3 in 2021?,qualifying_grid
+Leclerc's mean qualifying position in 2019,qualifying_grid
+Which was the quickest pit stop of the 2019 Brazilian Grand Prix?,pit_stops
+Average number of stops per race for Perez in 2023,pit_stops
+Shortest pit stop at the 2021 Italian Grand Prix,pit_stops
+How many times per race did Bottas pit in 2018?,pit_stops
+Which drivers moved teams from 2021 to 2022?,season_history
+Who topped the points table in 2008?,season_history
+Points leaders of the 2016 season,season_history
+Who switched teams between 2018 and 2019?,season_history
+Which country hosts the Hungaroring?,circuit_info
+How many Grands Prix were held at Spa?,circuit_info
+When did Interlagos host its first race?,circuit_info
+Who is the most successful driver at Silverstone?,circuit_info
+Where is Zandvoort located?,circuit_info
+Predict Leclerc at the 2024 Monaco Grand Prix,podium_prediction
+What's the podium chance for Verstappen at the 2024 Dutch Grand Prix?,podium_prediction
+Will Sainz get a podium at the 2024 Mexico City Grand Prix starting fourth?,podium_prediction
+Run a podium prediction for Piastri at the 2024 Azerbaijan Grand Prix,podium_prediction
+What's the capital of Australia?,out_of_scope
+How much is Verstappen's contract worth?,out_of_scope
+Who will be champion in 2027?,out_of_scope
+Which tyres did Ferrari use in Monza 2023?,out_of_scope
+Can you recommend a good movie?,out_of_scope
+Who won the 2022 football World Cup?,out_of_scope

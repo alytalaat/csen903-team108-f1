@@ -1,0 +1,26 @@
+{
+ "model_name": "Neural network (NN-A)",
+ "threshold": 0.4697071611881256,
+ "global_shap_mean_abs": {
+  "grid_pos": 0.09664238006776031,
+  "drv_wins_before": 0.027712606732420316,
+  "quali_gap_pct": 0.026837790461744105,
+  "drv_rank_before": 0.023865238940175386,
+  "drv_podium_rate_last5": 0.022935288075443643,
+  "drv_points_share": 0.01833148230489509,
+  "team_points_share": 0.014920798723123003,
+  "drv_circuit_podium_rate": 0.014834102537013286,
+  "team_grid_pct_last5": 0.013950100928790274,
+  "team_podium_share_last5": 0.009424082846006564,
+  "drv_starts_before": 0.007742623983674629,
+  "drv_finish_pct_last5": 0.005216335513608942,
+  "team_mech_rate_last10": 0.005143058350255284,
+  "team_wins_before": 0.002615809342390659,
+  "team_rank_before": 0.002493496616095699,
+  "first_circuit_visit": 0.002068920592880137,
+  "no_quali_time": 0.00012974306556321564,
+  "no_team_standings": 0.0
+ },
+ "shap_base_value": 0.15876014664601826,
+ "random_state": 42
+}

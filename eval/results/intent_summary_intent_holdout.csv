@@ -1,0 +1,4 @@
+classifier,accuracy,correct,total,asked to rephrase
+rules,0.591,13,22,5
+embedding_raw,0.591,13,22,7
+embedding_masked,0.864,19,22,1

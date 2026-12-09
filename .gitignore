@@ -1,0 +1,10 @@
+# secrets
+.env
+*.env
+# python / env
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# editor tooling (VS Code extension hooks)
+.github/modernize/

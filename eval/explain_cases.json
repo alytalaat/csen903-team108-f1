@@ -1,0 +1,44 @@
+[
+ {
+  "id": 1,
+  "driver": "leclerc",
+  "race_name": "Bahrain Grand Prix",
+  "season": 2022,
+  "note": "pole, M1 case 1 (expected podium)"
+ },
+ {
+  "id": 2,
+  "driver": "leclerc",
+  "race_name": "Abu Dhabi Grand Prix",
+  "season": 2024,
+  "note": "started 19th, M1 case 2 (expected non-podium, finished 3rd)"
+ },
+ {
+  "id": 3,
+  "driver": "norris",
+  "race_name": "Miami Grand Prix",
+  "season": 2024,
+  "note": "first win"
+ },
+ {
+  "id": 4,
+  "driver": "hamilton",
+  "race_name": "British Grand Prix",
+  "season": 2024,
+  "note": "won from the front row"
+ },
+ {
+  "id": 5,
+  "driver": "alonso",
+  "race_name": "Monaco Grand Prix",
+  "season": 2024,
+  "note": "midfield car, expected non-podium"
+ },
+ {
+  "id": 6,
+  "driver": "max_verstappen",
+  "race_name": "São Paulo Grand Prix",
+  "season": 2024,
+  "note": "started 17th, won (likely a missed podium)"
+ }
+]

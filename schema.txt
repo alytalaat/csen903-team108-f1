@@ -1,0 +1,88 @@
+=== NODES ===
+['Driver'] driverId ['INTEGER NOT NULL']
+['Driver'] number ['INTEGER NOT NULL']
+['Driver'] forename ['STRING NOT NULL']
+['Driver'] code ['STRING NOT NULL']
+['Driver'] driverRef ['STRING NOT NULL']
+['Driver'] nationality ['STRING NOT NULL']
+['Driver'] surname ['STRING NOT NULL']
+['Driver'] dob ['DATE NOT NULL']
+['Constructor'] constructorId ['INTEGER NOT NULL']
+['Constructor'] constructorRef ['STRING NOT NULL']
+['Constructor'] constructor_name ['STRING NOT NULL']
+['Constructor'] constructor_nationality ['STRING NOT NULL']
+['Circuit'] circuitId ['INTEGER NOT NULL']
+['Circuit'] circuitRef ['STRING NOT NULL']
+['Circuit'] circuit_name ['STRING NOT NULL']
+['Circuit'] lng ['FLOAT NOT NULL']
+['Circuit'] alt ['INTEGER NOT NULL']
+['Circuit'] circuit_loc ['STRING NOT NULL']
+['Circuit'] circuit_country ['STRING NOT NULL']
+['Circuit'] lat ['FLOAT NOT NULL']
+['Season'] year ['INTEGER NOT NULL']
+['Status'] statusId ['INTEGER NOT NULL']
+['Status'] status ['STRING NOT NULL']
+['Race'] name ['STRING NOT NULL']
+['Race'] year ['INTEGER NOT NULL']
+['Race'] raceId ['INTEGER NOT NULL']
+['Race'] date ['DATE NOT NULL']
+['Race'] time ['STRING NOT NULL']
+['Race'] round ['INTEGER NOT NULL']
+['Result'] resultId ['INTEGER NOT NULL']
+['Result'] number ['INTEGER NOT NULL']
+['Result'] time ['STRING NOT NULL']
+['Result'] points ['FLOAT NOT NULL']
+['Result'] positionText ['STRING NOT NULL']
+['Result'] milliseconds ['INTEGER NOT NULL']
+['Result'] rank ['INTEGER NOT NULL']
+['Result'] grid ['INTEGER NOT NULL']
+['Result'] fastestLapSpeed ['FLOAT NOT NULL']
+['Result'] laps ['INTEGER NOT NULL']
+['Result'] positionOrder ['INTEGER NOT NULL']
+['Result'] fastestLapTime ['STRING NOT NULL']
+['Result'] position ['INTEGER NOT NULL']
+['Result'] fastestLap ['INTEGER NOT NULL']
+['Qualifying'] qualifyId ['INTEGER NOT NULL']
+['Qualifying'] number ['INTEGER NOT NULL']
+['Qualifying'] q3 ['STRING NOT NULL']
+['Qualifying'] q1 ['STRING NOT NULL']
+['Qualifying'] q2 ['STRING NOT NULL']
+['Qualifying'] position ['INTEGER NOT NULL']
+['PitStop'] eventId ['STRING NOT NULL']
+['PitStop'] time ['STRING NOT NULL']
+['PitStop'] stop ['INTEGER NOT NULL']
+['PitStop'] milliseconds ['INTEGER NOT NULL']
+['PitStop'] lap ['INTEGER NOT NULL']
+['PitStop'] duration ['STRING NOT NULL']
+
+=== RELATIONSHIPS (pattern) ===
+(Result)-[:FOR_RACE]->(Race)  x26759
+(Result)-[:BY_DRIVER]->(Driver)  x26759
+(Result)-[:FOR_CONSTRUCTOR]->(Constructor)  x26759
+(Result)-[:HAS_STATUS]->(Status)  x26759
+(PitStop)-[:FOR_RACE]->(Race)  x11371
+(PitStop)-[:BY_DRIVER]->(Driver)  x11371
+(Qualifying)-[:FOR_RACE]->(Race)  x10494
+(Qualifying)-[:BY_DRIVER]->(Driver)  x10494
+(Qualifying)-[:FOR_CONSTRUCTOR]->(Constructor)  x10494
+(Race)-[:AT_CIRCUIT]->(Circuit)  x1125
+(Race)-[:IN_SEASON]->(Season)  x1125
+
+=== REL PROPERTIES ===
+:`AT_CIRCUIT` None None
+:`IN_SEASON` None None
+:`FOR_RACE` None None
+:`BY_DRIVER` None None
+:`FOR_CONSTRUCTOR` None None
+:`HAS_STATUS` None None
+
+=== SAMPLE NODES ===
+Driver -> {'number': 44, 'forename': 'Lewis', 'code': 'HAM', 'driverId': 1, 'driverRef': 'hamilton', 'nationality': 'British', 'surname': 'Hamilton', 'dob': neo4j.time.Date(1985, 1, 7)}
+Constructor -> {'constructorRef': 'mclaren', 'constructor_name': 'McLaren', 'constructor_nationality': 'British', 'constructorId': 1}
+Circuit -> {'circuitRef': 'albert_park', 'circuit_name': 'Albert Park Grand Prix Circuit', 'lng': 144.968, 'alt': 10, 'circuit_loc': 'Melbourne', 'circuit_country': 'Australia', 'circuitId': 1, 'lat': -37.8497}
+Season -> {'year': 2009}
+Status -> {'statusId': 1, 'status': 'Finished'}
+Race -> {'date': neo4j.time.Date(2009, 3, 29), 'raceId': 1, 'round': 1, 'year': 2009, 'name': 'Australian Grand Prix', 'time': '06:00:00'}
+Result -> {'milliseconds': 5690616, 'resultId': 1, 'laps': 58, 'positionOrder': 1, 'points': 10.0, 'number': 22, 'positionText': '1', 'fastestLapSpeed': 218.3, 'grid': 1, 'rank': 2, 'time': '1:34:50.616', 'position': 1, 'fastestLapTime': '1:27.452', 'fastestLap': 39}
+Qualifying -> {'q1': '1:26.572', 'number': 22, 'q2': '1:25.187', 'q3': '1:26.714', 'qualifyId': 1, 'position': 1}
+PitStop -> {'duration': '26.898', 'eventId': '841:153:1', 'milliseconds': 26898, 'stop': 1, 'lap': 1, 'time': '17:05:23'}

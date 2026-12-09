@@ -1,0 +1,11 @@
+neo4j
+streamlit
+groq
+sentence-transformers
+shap
+python-dotenv
+pyvis
+pandas
+scikit-learn
+joblib
+matplotlib

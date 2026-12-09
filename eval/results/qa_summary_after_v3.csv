@@ -1,0 +1,3 @@
+model,style,answers,correctness,faithfulness,api_errors,mean_latency_s,mean_in_tokens,mean_out_tokens,oos_refusal,empty_handled,variant
+allam-2-7b,few,42,0.778,0.42857142857142855,0,10.441,1095.0,110.952,1.0,1.0,v3
+allam-2-7b,zero,42,0.909,0.7857142857142857,0,4.102,563.0,104.286,1.0,1.0,v3
