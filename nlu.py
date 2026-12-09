@@ -185,7 +185,7 @@ CIRCUIT_ALIASES = {  # alias -> circuitRef
     "yas marina": "yas_marina", "abu dhabi": "yas_marina", "las vegas": "vegas", "vegas": "vegas",
     "miami": "miami", "losail": "losail", "lusail": "losail", "catalunya": "catalunya",
     "barcelona": "catalunya", "sakhir": "bahrain", "shanghai": "shanghai", "singapore": "marina_bay",
-    "marina bay": "marina_bay", "montreal": "villeneuve", "gilles villeneuve": "villeneuve",
+    "marina bay": "marina_bay", "montreal": "villeneuve", "circuit gilles villeneuve": "villeneuve",
     "paul ricard": "ricard", "hockenheim": "hockenheimring", "nurburgring": "nurburgring",
     "sochi": "sochi", "portimao": "portimao", "mugello": "mugello", "istanbul": "istanbul",
     "sepang": "sepang", "mexico city": "rodriguez", "hermanos rodriguez": "rodriguez",
@@ -265,6 +265,13 @@ class EntityExtractor:
         for phrase in list(self.cons_index):
             if phrase in self.driver_surname and phrase not in curated:
                 del self.cons_index[phrase]
+        # Same for circuits: "Villeneuve" / "Rodriguez" alone are drivers; the circuits stay reachable
+        # by their full name, city or curated alias ("Circuit Gilles Villeneuve", "Montreal").
+        curated_c = {norm(a) for a in CIRCUIT_ALIASES}
+        for phrase in list(self.circuit_index):
+            if (phrase in self.driver_surname or phrase in self.driver_full) and phrase not in curated_c:
+                del self.circuit_index[phrase]
+        self.assumptions = []  # filled by extract(): drivers chosen by the modern-era tie-break
 
     # -- helpers ------------------------------------------------------------
     def _scan(self, text, index):
@@ -297,6 +304,13 @@ class EntityExtractor:
         if len(cands) > 1:  # no year given: the modern-era tie-break below
             modern = [d for d in cands if (d["last_year"] or 0) >= MODERN_ERA]
             if len(modern) == 1:
+                others = [f"{d['forename']} {d['surname']} ({d['first_year']}-{d['last_year']})"
+                          for d in cands if d["id"] != modern[0]["id"]]
+                m = modern[0]
+                self.assumptions.append(
+                    f"Assuming {m['forename']} {m['surname']} ({m['first_year']}-{m['last_year']}), the only driver "
+                    f"with that surname racing since {MODERN_ERA}. Did you mean {', '.join(others)}? "
+                    f"Type the full name to switch.")
                 cands = modern
             elif len(modern) > 1:
                 cands = modern
@@ -315,6 +329,7 @@ class EntityExtractor:
 
     # -- main -----------------------------------------------------------------
     def extract(self, message):
+        self.assumptions = []
         text = norm(message)
         ents, ambiguous = {}, {}
 
@@ -721,9 +736,10 @@ class NLU:
         return self._out(status="ok", intent=intent, ents=ents, followup=same_thread, reply=None)
 
     def _out(self, status, intent, ents, followup, reply):
+        notes = list(self.extractor.assumptions) if status in ("ok", "clarify") else []
         return {"status": status, "intent": intent, "entities": ents,
                 "entities_readable": self.extractor.describe(ents),
-                "followup": followup, "reply": reply}
+                "followup": followup, "reply": reply, "note": " ".join(notes) or None}
 
 
 # ---------------------------------------------------------------------------

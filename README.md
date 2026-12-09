@@ -92,6 +92,9 @@ preprocessing.
   the Milestone 1 CSVs with the **Milestone 1 leakage rules**: standings are taken after the *previous* round, every
   form feature uses `shift(1)` (only earlier races), team features are aggregated per race before shifting (so a
   teammate's result in the same race cannot leak in), and qualifying and grid are known before the start.
+- The table is built by the Milestone 1 notebook in `m1/m1_feature_pipeline.ipynb` (feature engineering and leakage
+  rules: Part 3, Sections 9-16; the leakage test is Section 10 and the modeling table Section 14). The export cell
+  `m1_export_cell.py` is run after the notebook's last cell.
 - Standings-based features are **not** added to the graph; they are computed from the CSVs, as the milestone requires.
 - Preprocessing is identical to M1: missing-value flags (`no_quali_time`, `first_circuit_visit`,
   `no_team_standings`), then the training medians, then the training StandardScaler. Nothing is re-learned.

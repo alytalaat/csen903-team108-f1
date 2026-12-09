@@ -180,7 +180,8 @@ def handle_message(text):
              "cypher": r["cypher"], "params": r["params"], "rows": r["rows"], "graph": r["graph"]}
     if r["status"] != "ok":
         msg = "The knowledge graph has no data for that question."
-        ss.messages.append({"role": "assistant", "content": msg, "trace": trace, "kind": "empty"})
+        ss.messages.append({"role": "assistant", "content": msg, "trace": trace, "kind": "empty",
+                            "note": n.get("note")})
         llm.log_turn({**log, "template": r["template"], "cypher": r["cypher"], "params": r["params"],
                       "results": [], "answer": msg})
         return
@@ -193,7 +194,8 @@ def handle_message(text):
                       "results": r["rows"], "prompt": a["prompt"], "answer": a["text"], "model": m,
                       "few_shot": few_shot, "error": a["error"], "latency_s": a["latency_s"],
                       "in_tokens": a["in_tokens"], "out_tokens": a["out_tokens"]})
-    ss.messages.append({"role": "assistant", "answers": answers, "trace": trace, "kind": "answer"})
+    ss.messages.append({"role": "assistant", "answers": answers, "trace": trace, "kind": "answer",
+                        "note": n.get("note")})
 
 
 # ---------------------------------------------------------------------------
@@ -208,9 +210,13 @@ def chat_view():
             if m["role"] == "user":
                 st.markdown(m["content"])
             elif m.get("kind") == "answer":
+                if m.get("note"):
+                    st.info(m["note"])
                 render_answers(m["answers"])
                 render_trace(m["trace"])
             else:
+                if m.get("note"):
+                    st.info(m["note"])
                 st.markdown(m["content"])
                 if m.get("trace"):
                     render_trace(m["trace"])
