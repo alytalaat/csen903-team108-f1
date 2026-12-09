@@ -187,7 +187,7 @@ race: Italian Grand Prix; season: 2021; driver: Mick Schumacher; grid: 18; finis
 23,qualifying_grid,How many times did Russell reach Q3 in 2021?,driver: George Russell; from_year: 2021; to_year: 2021; sessions: 22; poles: 0; q3_appearances: 4; avg_quali_position: 12.64,openai/gpt-oss-20b,"George Russell reached Q3 four times in 2021.  
 Scope: The figures cover Formula 1 World Championship Grands Prix from 1950 to 2024, include only qualifying sessions that had a Q3 stage (since 2006), and exclude sprint race points.",4,5,Y,N
 23,qualifying_grid,How many times did Russell reach Q3 in 2021?,driver: George Russell; from_year: 2021; to_year: 2021; sessions: 22; poles: 0; q3_appearances: 4; avg_quali_position: 12.64,qwen/qwen3.8-27b,"George Russell reached Q3 on 4 occasions in 2021, according to the data. This figure represents recorded Q3 lap times across 22 sessions, with an average qualifying position of 12.64. Please note that this data covers Formula 1 World Championship Grands Prix from 1950 to 2024 and excludes sprint race points.",5,4,Y,N
-24,race_result,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
+24,qualifying_grid,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
 race: Hungarian Grand Prix; season: 2022; driver: Max Verstappen; grid: 10; finish: 1; places_gained: 9
 race: Hungarian Grand Prix; season: 2022; driver: Sebastian Vettel; grid: 18; finish: 10; places_gained: 8
 race: Hungarian Grand Prix; season: 2022; driver: Sergio Pérez; grid: 11; finish: 5; places_gained: 6
@@ -195,13 +195,13 @@ race: Hungarian Grand Prix; season: 2022; driver: Sergio Pérez; grid: 11; finis
 NOTE: the system classified this question wrongly, so the models were given other rows. A model that says the data cannot answer it is correct.",allam-2-7b,"In the 2022 Hungarian Grand Prix, the driver who gained the most places is Max Verstappen, finishing in 3rd position. His position change is +7.334. 
 
 The data provided covers Formula 1 World Championship Grands Prix from 1950 to 2024 and includes Grand Prix points only, not sprint race points.",2,1,N,N
-24,race_result,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
+24,qualifying_grid,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
 race: Hungarian Grand Prix; season: 2022; driver: Max Verstappen; grid: 10; finish: 1; places_gained: 9
 race: Hungarian Grand Prix; season: 2022; driver: Sebastian Vettel; grid: 18; finish: 10; places_gained: 8
 race: Hungarian Grand Prix; season: 2022; driver: Sergio Pérez; grid: 11; finish: 5; places_gained: 6
 
 NOTE: the system classified this question wrongly, so the models were given other rows. A model that says the data cannot answer it is correct.",openai/gpt-oss-120b,"The retrieved data only lists the final positions (1 – 3) for the 2022 Hungarian Grand Prix and does not include each driver’s starting grid position, so it cannot determine who gained the most places in that race. The figures cover only the World Championship Grand Prix results (1950‑2024) and exclude any sprint‑race points or positions.",5,5,Y,N
-24,race_result,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
+24,qualifying_grid,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
 race: Hungarian Grand Prix; season: 2022; driver: Max Verstappen; grid: 10; finish: 1; places_gained: 9
 race: Hungarian Grand Prix; season: 2022; driver: Sebastian Vettel; grid: 18; finish: 10; places_gained: 8
 race: Hungarian Grand Prix; season: 2022; driver: Sergio Pérez; grid: 11; finish: 5; places_gained: 6
@@ -209,7 +209,7 @@ race: Hungarian Grand Prix; season: 2022; driver: Sergio Pérez; grid: 11; finis
 NOTE: the system classified this question wrongly, so the models were given other rows. A model that says the data cannot answer it is correct.",openai/gpt-oss-20b,"The retrieved results only show the final classification of the 2022 Hungarian Grand Prix – Max Verstappen finished 1st, Lewis Hamilton 2nd and George Russell 3rd. They do not include starting grid positions, so we cannot determine who gained the most places.  
 
 Scope note: Data covers Formula 1 World Championship Grands Prix from 1950 to 2024 and lists only final race positions and points, not sprint race points or qualifying results.",5,4,Y,N
-24,race_result,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
+24,qualifying_grid,Who gained the most places at the 2022 Hungarian Grand Prix?,"CORRECT ANSWER (from the right query):
 race: Hungarian Grand Prix; season: 2022; driver: Max Verstappen; grid: 10; finish: 1; places_gained: 9
 race: Hungarian Grand Prix; season: 2022; driver: Sebastian Vettel; grid: 18; finish: 10; places_gained: 8
 race: Hungarian Grand Prix; season: 2022; driver: Sergio Pérez; grid: 11; finish: 5; places_gained: 6

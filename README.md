@@ -142,6 +142,9 @@ python eval/eval_explain.py                         # explanation fidelity + cau
 python eval/qualitative_sheet.py                    # 40-question sheet for two human raters
 ```
 
+`qualitative_sheet.py` writes an empty sheet (`qualitative_sheet_few.csv`). The hand-rated sheet, filled in by the
+two raters, is `eval/results/qualitative_sheet_rated.csv`.
+
 Results are written to `eval/results/`. The gold facts of the QA set are the rows returned by the correct template at
 evaluation time, not hand-written numbers.
 

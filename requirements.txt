@@ -9,3 +9,4 @@ pandas
 scikit-learn
 joblib
 matplotlib
+playwright  # only needed by take_screenshots.py (report screenshots), not by the app
